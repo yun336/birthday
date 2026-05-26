@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🎂 生日快乐 · 精致祝福</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* 星光背景 */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle 3s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* 彩带飘落 */
+    .confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      top: -20px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* 主卡片 */
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 600px;
+      width: 100%;
+      background: rgba(255, 245, 250, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 40px;
+      padding: 40px 30px 50px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 200, 200, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-align: center;
+      color: #fff;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* 蛋糕区域 */
+    .cake-area {
+      margin: 0 auto 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cake {
+      position: relative;
+      margin-bottom: 5px;
+    }
+
+    .layer {
+      width: 160px;
+      height: 40px;
+      background: linear-gradient(180deg, #f9d8c0 0%, #e6b48c 100%);
+      border-radius: 20px 20px 8px 8px;
+      margin: 0 auto;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .layer-top {
+      width: 120px;
+      height: 30px;
+      background: linear-gradient(180deg, #ffe4cc 0%, #f9d8c0 100%);
+      border-radius: 15px 15px 5px 5px;
+      margin: -8px auto 0;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+      z-index: 3;
+      position: relative;
+    }
+
+    .icing {
+      width: 130px;
+      height: 15px;
+      background: #fff5ee;
+      border-radius: 20px;
+      margin: -8px auto 0;
+      z-index: 4;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: -30px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .candle {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #ffb6c1 0%, #ff6f91 100%);
+      border-radius: 6px 6px 2px 2px;
+      position: relative;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      background: radial-gradient(circle, #fff9c4 10%, #ffb74d 60%, #ff6f00 100%);
+      border-radius: 50% 50% 40% 40%;
+      animation: flicker 0.8s infinite alternate;
+      box-shadow: 0 0 15px #ff9800;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1, 1); }
+      100% { transform: translateX(-50%) scale(0.9, 1.1); }
+    }
+
+    .plate {
+      width: 200px;
+      height: 18px;
+      background: radial-gradient(ellipse, #ddd 0%, #aaa 100%);
+      border-radius: 50%;
+      margin: -15px auto 0;
+      z-index: 1;
+      position: relative;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      margin: 25px 0 10px;
+      background: linear-gradient(135deg, #ffd6e0, #ffb7c5, #ffe5b4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+      letter-spacing: 4px;
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 500;
+      color: #ffecb3;
+      margin: 5px 0 20px;
+      text-shadow: 0 0 15px #ff9800;
+      word-break: break-word;
+    }
+
+    .message {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #f0e6ff;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 20px 20px;
+      border-radius: 24px;
+      margin: 10px 0 25px;
+      backdrop-filter: blur(5px);
+      font-weight: 400;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: white;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+      margin-top: 5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 25px rgba(255, 180, 180, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      margin-top: 25px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 450px) {
+      .card {
+        padding: 30px 20px 40px;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      .name {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 动态星光背景 -->
+  <div class="stars" id="starsContainer"></div>
+  
+  <!-- 飘落彩带 -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- 主祝福卡片 -->
+  <div class="card">
+    <div class="cake-area">
+      <div class="cake">
+        <div class="layer-top"></div>
+        <div class="icing"></div>
+        <div class="layer"></div>
+      </div>
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="plate"></div>
+    </div>
+
+    <h1>生日快乐</h1>
+    <div class="name" id="friendName">🎈 亲爱的好友 🎈</div>
+    
+    <div class="message">
+      ✨ 愿你的每一天都像今天一样闪耀 ✨<br>
+      🌸 所有美好与温暖，都如约而至 🌸<br>
+      🎁 愿你眼里有光，心中有爱，永远被世界温柔以待 🎁
+    </div>
+
+    <div class="btn" id="surpriseBtn">🎀 点我有惊喜 🎀</div>
+    <div class="footer-note">— 只属于你的精致祝福 —</div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- 可以在这里修改名字 ----------
+      const friendName = "亲爱的好友";
+      document.getElementById('friendName').innerHTML = `🎈 ${friendName} 🎈`;
+
+      // ---------- 生成星光 ----------
+      function createStars() {
+        const container = document.getElementById('starsContainer');
+        const starCount = 90;
+        for (let i = 0; i < starCount; i++) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          const size = Math.random() * 4 + 1.5;
+          star.style.width = size + 'px';
+          star.style.height = size + 'px';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.top = Math.random() * 100 + '%';
+          star.style.animationDelay = Math.random() * 5 + 's';
+          star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+          container.appendChild(star);
+        }
+      }
+
+      // ---------- 生成彩色飘带 ----------
+      function createConfetti() {
+        const container = document.getElementById('confettiContainer');
+        const colors = [
+          '#ff6b6b', '#ffb347', '#ffe66d', '#a0e7e5', '#b8a9c9', 
+          '#f7a8b8', '#7ec8e3', '#f9d5e5', '#eeac99', '#b5e7a0'
+        ];
+        
+        for (let i = 0; i < 50; i++) {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDuration = (Math.random() * 6 + 5) + 's';
+          confetti.style.animationDelay = Math.random() * 5 + 's';
+          confetti.style.width = (Math.random() * 10 + 6) + 'px';
+          confetti.style.height = (Math.random() * 10 + 6) + 'px';
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          container.appendChild(confetti);
+        }
+      }
+
+      // ---------- 点击惊喜按钮：添加更多动态祝福和特效 ----------
+      document.getElementById('surpriseBtn').addEventListener('click', function() {
+        // 动态改变祝福语
+        const messages = [
+          "🎉 希望你今天超级开心！ 🎉",
+          "🌟 愿所有愿望都实现 🌟",
+          "🍰 蛋糕给你，快乐也给你 🍰",
+          "💖 你值得世间所有美好 💖",
+          "🌸 新的一岁，更加灿烂 🌸",
+          "✨ 永远是闪闪发光的人 ✨"
+        ];
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        
+        // 创建临时浮动提示
+        const toast = document.createElement('div');
+        toast.innerText = randomMsg;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '80px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = 'rgba(0,0,0,0.75)';
+        toast.style.color = '#fff9c4';
+        toast.style.padding = '14px 28px';
+        toast.style.borderRadius = '40px';
+        toast.style.fontSize = '1.2rem';
+        toast.style.fontWeight = 'bold';
+        toast.style.zIndex = '999';
+        toast.style.backdropFilter = 'blur(12px)';
+        toast.style.boxShadow = '0 10px 25px rgba(0,0,0,0.5)';
+        toast.style.letterSpacing = '1px';
+        toast.style.animation = 'fadeInUp 0.5s ease';
+        
+        document.body.appendChild(toast);
+        
+        // 移除toast
+        setTimeout(() => {
+          toast.style.transition = 'opacity 0.5s';
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 500);
+        }, 2000);
+        
+        // 额外触发一次密集彩带效果（短暂增加）
+        for (let i = 0; i < 15; i++) {
+          const extraConfetti = document.createElement('div');
+          extraConfetti.className = 'confetti';
+          extraConfetti.style.left = Math.random() * 100 + '%';
+          extraConfetti.style.backgroundColor = ['#ff6b6b','#ffb347','#ffe66d','#a0e7e5','#f7a8b8'][Math.floor(Math.random()*5)];
+          extraConfetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+          extraConfetti.style.animationDelay = '0s';
+          extraConfetti.style.width = (Math.random() * 10 + 6) + 'px';
+          extraConfetti.style.height = (Math.random() * 10 + 6) + 'px';
+          extraConfetti.style.borderRadius = '50%';
+          document.getElementById('confettiContainer').appendChild(extraConfetti);
+          setTimeout(() => extraConfetti.remove(), 4000);
+        }
+      });
+
+      // 添加淡入动画样式
+      const styleSheet = document.createElement("style");
+      styleSheet.textContent = `
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+          to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+      `;
+      document.head.appendChild(styleSheet);
+
+      // 启动背景元素
+      createStars();
+      createConfetti();
+    })();
+  </script>
+</body>
+</html>
